@@ -68,6 +68,8 @@ class CourierWindow:
             return
         if self.game.status == "lost" and key == "r":
             self.game = Game(Random())
+        elif key == "j":
+            self.game.save_report()
         elif key == "b":
             try:
                 self.game.buy_speed()
@@ -87,7 +89,7 @@ class CourierWindow:
                              f"Очки  {game.score}\nДоставок осталось  {len(level.deliveries)}\nХодов  {game.moves}")
         self.message.configure(text=game.message or " ")
         self.controls.configure(text="R — новая игра     Q — выход" if game.status == "lost"
-                                else "WASD — движение    B — ускорение (5 очков)     Q — выход")
+                                else "WASD — движение    B — ускорение (5 очков)    J — журнал    Q — выход")
 
         board = self.board
         board.delete("all")

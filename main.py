@@ -1,5 +1,3 @@
-"""Запуск игры в терминале, чтение клавиш и отображение карты."""
-
 import os
 from random import Random
 import sys
@@ -60,7 +58,7 @@ def draw(game):
     print("E лифт    D доставка +10    X срочная доставка +25\n")
     if game.message:
         print(game.message)
-    print("R — новая игра   Q — выход" if game.status == "lost" else "WASD — движение   B — ускорение (5 очков)   Q — выход", flush=True)
+    print("R — новая игра   Q — выход" if game.status == "lost" else "WASD — движение   B — ускорение (5 очков)   J — журнал   Q — выход", flush=True)
 
 
 def main():
@@ -84,6 +82,8 @@ def main():
             return
         if game.status == "lost" and key == "r":
             game = Game(Random())
+        elif key == "j":
+            game.save_report()
         elif key == "b":
             try:
                 game.buy_speed()
